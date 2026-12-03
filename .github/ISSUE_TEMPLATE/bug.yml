@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible extension issue
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Blender version, extension version, OS and architecture
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps, expected result and actual result
+      description: Use public or synthetic examples. Remove credentials, signed URLs, private paths and media.
+    validations:
+      required: true

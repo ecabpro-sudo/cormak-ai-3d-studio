@@ -1,0 +1,10 @@
+name: Feature request
+description: Describe a Blender workflow you want to complete
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to do in Blender?
+      description: Include desired input, output format and limitations of your current workflow.
+    validations:
+      required: true

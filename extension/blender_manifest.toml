@@ -1,0 +1,15 @@
+schema_version = "1.0.0"
+id = "cormak_ai_3d_studio"
+version = "0.1.0"
+name = "Cormak AI 3D Studio"
+tagline = "Generate and import models, images and video through Cormak"
+maintainer = "Cormak"
+type = "add-on"
+website = "https://cormak.app/integrations/blender?utm_source=blender_repository&utm_medium=integration"
+tags = ["3D View", "Import-Export"]
+blender_version_min = "4.5.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+network = "Connect to Cormak for account access and media generation"
+files = "Read selected references and save generated media"

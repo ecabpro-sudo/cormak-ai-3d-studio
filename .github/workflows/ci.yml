@@ -1,0 +1,42 @@
+name: Blender extension CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            blender: '4.5.17'
+            archive: linux-x64.tar.xz
+          - os: ubuntu-latest
+            blender: '5.3.0'
+            archive: linux-x64.tar.xz
+          - os: windows-latest
+            blender: '5.2.5'
+            archive: windows-x64.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static checks and Python tests
+        run: |
+          python -m pip install ruff==0.11.13
+          python -m ruff check --select E9,F63,F7,F82 extension scripts tests
+          python -m unittest discover -s tests -v
+      - name: Verify and extract official Blender build
+        run: python scripts/get-blender.py ${{ matrix.blender }} ${{ matrix.archive }}
+      - name: Build and verify installation
+        run: python tests/ci.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cormak-blender-${{ matrix.os }}-${{ matrix.blender }}
+          path: dist/repository/
+          if-no-files-found: error
